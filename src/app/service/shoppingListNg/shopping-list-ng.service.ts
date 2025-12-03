@@ -305,11 +305,23 @@ export class ShoppingListNgService implements FormSelectInterface {
   }
   //--------------------------------------------------------------------
   updateShoppingList(newShoppingList:ShoppingListNg){
-    return new Observable<void>(subscriber => {
-			setTimeout(() => {
-				subscriber.next();
-			},1000);
-		});
+    return this.appSetting.getMode().pipe(mergeMap((mode) => {
+      let data: ShoppingListWrite = {title:newShoppingList.title};
+      if(mode == AppModes.DEMO || mode == AppModes.OFFLINE){
+        return new Observable<void>(subscriber => {
+          setTimeout(() => {
+            subscriber.next();
+          },1000);
+        });
+      } else{
+        return this.shoppingList.updateShoppingList(newShoppingList.id, data).pipe(map(
+          (returnSl:ShoppingListGet) => {
+            return {id: returnSl.id??'',title:returnSl.title??''};
+          }
+        ))
+      }
+    }));
+    
   }
   //--------------------------------------------------------------------
   private convert(shoppingList: ShoppingListGet){

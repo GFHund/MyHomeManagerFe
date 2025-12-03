@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams,
-  HttpResponse, HttpEvent, HttpParameterCodec }       from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse, HttpEvent, HttpParameterCodec }       from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { SettingGroup } from 'src/app/model/SettingGroup';
 import { SettingGet } from 'src/app/model/SettingGet';
