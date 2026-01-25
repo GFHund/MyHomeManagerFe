@@ -24,7 +24,8 @@ export class ShoppingListNgService implements FormSelectInterface {
   constructor(public shoppingList:ShoppingListService,
     public productService:ProductNgService,
     private appSetting:AppSettingsService,
-    private localStorage:LocalStorageService) { 
+    private localStorage:LocalStorageService
+  ) { 
       this.shoppingList.configuration.basePath = environment.serverUrl;
     }
   //--------------------------------------------------------------------
@@ -79,7 +80,13 @@ export class ShoppingListNgService implements FormSelectInterface {
   }
   //--------------------------------------------------------------------
   delete(id: string): void{
-
+    this.appSetting.getMode().subscribe((mode) => {
+      console.log(mode);
+      if(mode === AppModes.LIVE){
+        console.log(id);
+        this.shoppingList.deleteShoppingList(id).subscribe((shoppingList) => {});
+      }
+    });
   }
   //--------------------------------------------------------------------
   get(id: string): Observable<ShoppingListNg>{
